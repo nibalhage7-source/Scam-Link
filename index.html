@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kimmie 💖</title>
+
+  <style>
+    /* --------------------
+       GLOBAL STYLES
+    -------------------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(135deg, #ffe6ec, #fff3e8);
+      color: #3a1d2d;
+      overflow: hidden;
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+    }
+
+    .screen.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 6vw, 3rem);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    p {
+      font-size: clamp(1rem, 4.5vw, 1.25rem);
+      opacity: 0.9;
+      margin-bottom: 20px;
+      max-width: 500px;
+    }
+
+    button {
+      border: none;
+      padding: 14px 26px;
+      font-size: 1.05rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff6b9a, #ff8fb3);
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 20px rgba(255, 107, 154, 0.3);
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    button.secondary {
+      background: #ffe0ea;
+      color: #b03060;
+      box-shadow: none;
+    }
+
+    /* --------------------
+       LOADING SCREEN
+    -------------------- */
+    #loadingText {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    .progress-container {
+      width: 80%;
+      max-width: 300px;
+      height: 10px;
+      background: #ffd1df;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff5f8a, #ff9fbf);
+      transition: width 0.4s ease;
+    }
+
+    /* --------------------
+       CHAOS TEXT
+    -------------------- */
+    .chaos {
+      font-size: clamp(1.4rem, 6vw, 2rem);
+      font-weight: 700;
+      animation: bounce 1.4s infinite;
+      margin: 20px 0;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* --------------------
+       NO BUTTON CHAOS
+    -------------------- */
+    .no-btn {
+      position: relative;
+    }
+
+    /* --------------------
+       HEARTS
+    -------------------- */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 4s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      to {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .glow {
+      animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px #ff8fb3;
+      }
+      to {
+        text-shadow: 0 0 25px #ff5f8a;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SCREEN 0: LOADING -->
+  <div class="screen active" id="screen0">
+    <div id="loadingText">Loading something important… 💖</div>
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </div>
+
+  <!-- SCREEN 1: HOOK -->
+  <div class="screen" id="screen1">
+    <h1>Kimmie… this might be the most important question I’ve ever asked you.</h1>
+    <p>Okay maybe not ever… but definitely top 3.</p>
+    <button onclick="nextScreen()">Continue 🎬</button>
+  </div>
+
+  <!-- SCREEN 2: STORY -->
+  <div class="screen" id="screen2">
+    <p>
+      We literally hated each other once.<br>
+      Then one random movie night at school happened…<br>
+      And somehow, everything changed.<br>
+      Yeah. That movie night.
+    </p>
+    <button onclick="nextScreen()">Wait… what? 😭</button>
+  </div>
+
+  <!-- SCREEN 3: CHAOS -->
+  <div class="screen" id="screen3">
+    <p>I’ll also never forget how you get excited about things.</p>
+    <div class="chaos">"YoU AcTUalLY GoT SUShi???"</div>
+    <p>And somehow that chaos made me fall even harder.</p>
+    <button onclick="nextScreen()">Okay continue 💖</button>
+  </div>
+
+  <!-- SCREEN 4: QUESTION -->
+  <div class="screen" id="screen4">
+    <h1 class="glow">Kimmie, will you be my Valentine? 💘</h1>
+    <div style="display:flex; gap:16px; margin-top:20px;">
+      <button onclick="yesClicked()">YES 💘</button>
+      <button class="secondary no-btn" id="noBtn">NO 💔</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 5: YES -->
+  <div class="screen" id="screen5">
+    <h1 class="glow">YAYYY 😆💞</h1>
+    <p>You just made me the happiest person alive.</p>
+    <p>
+      I’m so lucky I get to call you mine.<br>
+      Happy Valentine’s Day, Kimmie ❤️<br>
+      — Nibbs
+    </p>
+  </div>
+
+  <script>
+    /* --------------------
+       SCREEN CONTROL
+    -------------------- */
+    let current = 0;
+    const screens = document.querySelectorAll('.screen');
+
+    function showScreen(index) {
+      screens.forEach((s, i) => {
+        s.classList.toggle('active', i === index);
+      });
+    }
+
+    function nextScreen() {
+      current++;
+      showScreen(current);
+    }
+
+    /* --------------------
+       LOADING LOGIC
+    -------------------- */
+    const messages = [
+      "Calibrating feelings…",
+      "Replaying movie night 🎬",
+      "Processing ‘YoU AcTUalLY GoT SUShi???’",
+      "Heart status: unstable 💓",
+      "Almost ready…"
+    ];
+
+    let progress = 0;
+    let msgIndex = 0;
+    const progressBar = document.getElementById("progressBar");
+    const loadingText = document.getElementById("loadingText");
+
+    const loadingInterval = setInterval(() => {
+      progress += 5;
+      progressBar.style.width = progress + "%";
+
+      if (progress % 20 === 0 && msgIndex < messages.length) {
+        loadingText.textContent = messages[msgIndex];
+        msgIndex++;
+      }
+
+      if (progress >= 100) {
+        clearInterval(loadingInterval);
+        setTimeout(() => {
+          current = 1;
+          showScreen(1);
+        }, 600);
+      }
+    }, 200);
+
+    /* --------------------
+       NO BUTTON ESCAPE
+    -------------------- */
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseenter", moveNo);
+    noBtn.addEventListener("click", moveNo);
+
+    function moveNo() {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    /* --------------------
+       YES ACTION
+    -------------------- */
+    function yesClicked() {
+      current = 5;
+      showScreen(5);
+      startHearts();
+    }
+
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 16 + 16 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 4000);
+      }, 200);
+    }
+  </script>
+</body>
+</html>
